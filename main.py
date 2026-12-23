@@ -71,3 +71,15 @@ def lancer_organisateur():
             break
         else:
             print("Choix invalide, entrez un chiffre entre 1 et 4.")
+            
+def afficher_bilan():
+    if not taches:
+        print("Aucune tache a analyser.")
+        return
+    faites = sum(1 for t in taches if t["faite"])
+    restantes = len(taches) - faites
+    print(f"\nBilan : {faites} terminee(s), {restantes} restante(s) sur {len(taches)}.")
+
+if __name__ == "__main__":
+    lancer_organisateur()
+    afficher_bilan()
