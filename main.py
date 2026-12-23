@@ -55,3 +55,19 @@ def marquer_faite():
         print("Tache marquee comme faite.")
     else:
         print("Numero hors limites.")
+        
+def lancer_organisateur():
+    while True:
+        afficher_menu()
+        choix = input("Votre choix (1-4) : ").strip()
+        if choix == "1":
+            ajouter_tache()
+        elif choix == "2":
+            afficher_taches()
+        elif choix == "3":
+            marquer_faite()
+        elif choix == "4":
+            print("Fermeture de l'organisateur.")
+            break
+        else:
+            print("Choix invalide, entrez un chiffre entre 1 et 4.")
