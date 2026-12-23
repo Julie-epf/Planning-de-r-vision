@@ -32,3 +32,26 @@ def ajouter_tache():
     })
     print("Tache ajoutee.")
     
+def afficher_taches():
+    if not taches:
+        print("Aucune tache enregistree.")
+        return
+    print("\n--- Liste des devoirs et revisions ---")
+    for index, t in enumerate(taches, start=1):
+        etat = "X" if t["faite"] else " "
+        print(f"{index}. [{etat}] {t['matiere']} - {t['titre']}")
+
+def marquer_faite():
+    afficher_taches()
+    if not taches:
+        return
+    try:
+        num = int(input("Numero de la tache terminee : "))
+    except ValueError:
+        print("Erreur : entrez un numero valide.")
+        return
+    if 1 <= num <= len(taches):
+        taches[num - 1]["faite"] = True
+        print("Tache marquee comme faite.")
+    else:
+        print("Numero hors limites.")
